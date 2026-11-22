@@ -122,7 +122,7 @@ const milestones: MilestoneNewsItem[] = [
       "Presented the LabAgent team’s progress at the Fukuoka Mitou 2026 midterm meeting at GMO’s Tenjin office and discussed the project with attendees during the poster session.",
     textJa:
       "GMO天神オフィスで開催された福岡未踏2026の中間報告会に、LabAgentチームの一員として登壇しました。ポスターセッションでは、参加者の方々とLabAgentの開発について議論しました。",
-    href: "https://mitou-fukuoka.org/",
+    href: "https://note.com/wildriver/n/ne20940e1a74f?app_launch=false",
   },
   {
     date: "2026-10-22",
