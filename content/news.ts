@@ -365,6 +365,9 @@ function buildNews(today = todayInTokyo()): NewsItem[] {
 export const news: NewsItem[] = buildNews();
 
 function paperNewsText(item: PaperNewsItem, lang: "en" | "ja"): string {
+  if (item.kind === "presented" && item.paper.presentationNews) {
+    return item.paper.presentationNews[lang];
+  }
   const coreRank = item.paper.tier.startsWith("core_")
     ? ` (${tierLabel[item.paper.tier]})`
     : "";

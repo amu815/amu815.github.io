@@ -64,6 +64,7 @@ export type PaperVenue = {
   session?: string;
   presentationFormat?: PresentationFormat;
   presentationLanguage?: PresentationLanguage;
+  presentationNews?: Record<"en" | "ja", string>;
   authors?: Author[];
   badges?: PaperBadge[];
   hideFromPublications?: boolean;
@@ -408,6 +409,26 @@ export const papers: PaperVenue[] = [
         tone: "award",
       },
     ],
+  },
+  {
+    id: "wellbeing-ws-11",
+    shortName: "DW-WS #11",
+    fullName: "11th Research Meeting on Information Selection Behavior Support for Digital Well-being",
+    fullNameJa: "第11回デジタルウェルビーイングに向けた情報選択行動支援研究会",
+    href: "https://sites.google.com/torilab.net/wellbeing202611/home",
+    type: "workshop",
+    tier: "domestic",
+    conferenceStart: "2026-11-24",
+    conferenceEnd: "2026-11-26",
+    location: "Amami Oshima, Japan",
+    locationJa: "奄美大島",
+    status: "presented",
+    statusDate: "2026-11-25",
+    presentationNews: {
+      ja: "奄美大島で開催された第11回デジタルウェルビーイングに向けた情報選択行動支援研究会に参加し、研究の進捗を報告しました。",
+      en: "Attended the 11th Research Meeting on Information Selection Behavior Support for Digital Well-being on Amami Oshima and presented an update on my research.",
+    },
+    hideFromPublications: true,
   },
   {
     id: "wellbeing-ws-9",
