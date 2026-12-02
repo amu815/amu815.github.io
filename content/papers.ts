@@ -348,7 +348,7 @@ export const papers: PaperVenue[] = [
     id: "ieice-2026-resubmission",
     submissionDeadline: "2026-11-26",
     isResubmission: true,
-    status: "submitted",
+    status: "under_review",
     statusDate: "2026-11-26",
   },
   {
