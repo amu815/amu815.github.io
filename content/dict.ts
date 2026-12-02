@@ -124,6 +124,7 @@ type Dict = {
       submitted: string;
     };
     submitted: string;
+    resubmitted: string;
     notification: string;
     conference: string;
     venueLabel: string;
@@ -296,6 +297,7 @@ export const dict: Record<Lang, Dict> = {
         submitted: "Submitted",
       },
       submitted: "Submitted",
+      resubmitted: "Resubmitted",
       notification: "Notification",
       conference: "Conference",
       venueLabel: "Venue",
@@ -467,6 +469,7 @@ export const dict: Record<Lang, Dict> = {
         submitted: "投稿済",
       },
       submitted: "投稿",
+      resubmitted: "再投稿",
       notification: "通知",
       conference: "会議",
       venueLabel: "投稿先",

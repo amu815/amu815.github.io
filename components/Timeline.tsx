@@ -48,12 +48,12 @@ function eventLabel(e: TimelineEvent, lang: Lang): string {
   const v = e.paper.shortName;
   const presented = lang === "ja" ? "発表" : "Presented at";
   const conference = lang === "ja" ? "会議開催" : "Conference begins";
-  const submitted = lang === "ja" ? "投稿" : "Submitted to";
   const accepted = lang === "ja" ? "採択" : "Accepted to";
   const rejected = lang === "ja" ? "不採択" : "Rejected from";
   switch (e.kind) {
     case "submitted":
-      return lang === "ja" ? `${v} に${submitted}` : `${submitted} ${v}`;
+      if (e.paper.isResubmission) return lang === "ja" ? `${v} に再投稿` : `Resubmitted to ${v}`;
+      return lang === "ja" ? `${v} に投稿` : `Submitted to ${v}`;
     case "accepted":
       return lang === "ja" ? `${v} に${accepted}` : `${accepted} ${v}`;
     case "rejected":

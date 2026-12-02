@@ -17,11 +17,11 @@ import { FieldLeadingBadge } from "./FieldLeadingBadge";
 
 const STATUS_ORDER: PaperStatus[] = [
   "under_review",
+  "submitted",
   "presented",
   "accepted",
   "rejected",
   "withdrawn",
-  "submitted",
 ];
 
 const tierTone: Record<PaperTier, string> = {
@@ -75,7 +75,8 @@ function PaperCard({ p, lang }: { p: PaperVenue; lang: Lang }) {
 
   const dateRows: { label: string; value: string }[] = [];
   if (p.submissionDeadline) {
-    dateRows.push({ label: t.submitted, value: formatDate(p.submissionDeadline, lang) });
+    const label = p.isResubmission ? t.resubmitted : t.submitted;
+    dateRows.push({ label, value: formatDate(p.submissionDeadline, lang) });
   }
   if (p.notificationDate) {
     dateRows.push({ label: t.notification, value: formatDate(p.notificationDate, lang) });

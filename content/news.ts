@@ -375,6 +375,7 @@ function paperNewsText(item: PaperNewsItem, lang: "en" | "ja"): string {
   if (lang === "ja") {
     switch (item.kind) {
       case "submitted":
+        if (item.paper.isResubmission) return `${item.paper.fullName} に論文を再投稿しました。`;
         return `${v} に論文を投稿しました。`;
       case "accepted":
         if (titleJa) return `${v} に論文「${titleJa}」が採択されました。`;
@@ -404,6 +405,7 @@ function paperNewsText(item: PaperNewsItem, lang: "en" | "ja"): string {
   }
   switch (item.kind) {
     case "submitted":
+      if (item.paper.isResubmission) return `Resubmitted a manuscript to ${item.paper.fullName}.`;
       return `Submitted to ${v}.`;
     case "accepted":
       if (titleEn) return `${v} accepted “${titleEn}”.`;

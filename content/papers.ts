@@ -46,6 +46,7 @@ export type PaperVenue = {
   tier: PaperTier;
   conferenceSeries?: ConferenceSeries;
   submissionDeadline?: string;
+  isResubmission?: boolean;
   notificationDate?: string;
   conferenceStart?: string;
   conferenceEnd?: string;
@@ -67,6 +68,15 @@ export type PaperVenue = {
   badges?: PaperBadge[];
   hideFromPublications?: boolean;
 };
+
+const ieiceTransactions = {
+  shortName: "IEICE Trans. 2026",
+  fullName: "IEICE Transactions on Information and Systems",
+  fullNameJa: "電子情報通信学会論文誌 D",
+  href: "https://www.jstage.jst.go.jp/browse/transinf/",
+  type: "journal",
+  tier: "journal",
+} as const;
 
 export const papers: PaperVenue[] = [
   {
@@ -334,13 +344,16 @@ export const papers: PaperVenue[] = [
     statusDate: "2026-03-15",
   },
   {
+    ...ieiceTransactions,
+    id: "ieice-2026-resubmission",
+    submissionDeadline: "2026-11-26",
+    isResubmission: true,
+    status: "submitted",
+    statusDate: "2026-11-26",
+  },
+  {
+    ...ieiceTransactions,
     id: "ieice-2026",
-    shortName: "IEICE Trans. 2026",
-    fullName: "IEICE Transactions on Information and Systems",
-    fullNameJa: "電子情報通信学会論文誌 D",
-    href: "https://www.jstage.jst.go.jp/browse/transinf/",
-    type: "journal",
-    tier: "journal",
     submissionDeadline: "2026-03-28",
     notificationDate: "2026-10-08",
     status: "rejected",
